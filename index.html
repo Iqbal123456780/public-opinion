@@ -586,6 +586,7 @@
     const requestedPage = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
     const articleList = document.querySelector(".main-news");
     if (!articleList) return;
+    const articles = Array.from(articleList.querySelectorAll(".news-card"));
 
     // Never substitute a generic category photo for a failed story thumbnail.
     // Hide only the failed image; keep the article card and its own content.
