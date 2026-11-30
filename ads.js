@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  // Sidebar advertisement placements are intentionally disabled on article pages.
+  // Keep the optional in-article placement unchanged.
   const base = "https://iqbal123456780.github.io/public-opinion/";
   const makeSlot = (kind, title, copy) => {
     const box = document.createElement("section");
@@ -16,43 +18,9 @@
     .pon-ad-slot p{margin:0 0 8px!important;color:#666;font-size:13px}
     .pon-ad-slot a{color:#d71920;font-weight:700;text-decoration:none}
     .pon-ad-slot a:hover{text-decoration:underline}
-    .pon-ad-banner{max-width:1200px;margin:22px auto;padding:20px}
-    .pon-ad-sidebar{margin:0}
     .pon-ad-inarticle{margin:28px 0;background:#fafafa}
-    .pon-article-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px;align-items:start}
-    .pon-article-layout>.article-card{min-width:0}\n    .pon-legacy-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px;align-items:start}\n    .pon-legacy-content{min-width:0}\n    .pon-legacy-layout>.pon-article-aside{min-width:0}
-    .pon-article-aside{position:sticky;top:18px}
-    @media(max-width:850px){.pon-article-layout,.pon-legacy-layout{grid-template-columns:1fr}.pon-article-aside{position:static}.pon-ad-sidebar{max-width:none}}
-    @media(max-width:650px){.pon-ad-banner{margin:16px 12px;padding:16px}}
   `;
   document.head.appendChild(style);
-  const article = document.querySelector(".article-card");
-  const articlePage = document.querySelector(".article-page");
-  if (article && articlePage && !document.querySelector(".pon-article-layout")) {
-    const layout = document.createElement("div");
-    layout.className = "pon-article-layout";
-    article.parentNode.insertBefore(layout, article);
-    layout.appendChild(article);
-    const aside = document.createElement("aside");
-    aside.className = "pon-article-aside";
-    aside.appendChild(makeSlot("sidebar", "Reach readers while they read", "Reserve this article sidebar placement for your brand."));
-    layout.appendChild(aside);
-  } else if (!article && !document.querySelector(".pon-legacy-layout")) {
-    const main = document.querySelector("main.container");
-    if (main && (main.querySelector("article") || main.querySelector(".article"))) {
-      const layout = document.createElement("div");
-      layout.className = "pon-legacy-layout";
-      const content = document.createElement("div");
-      content.className = "pon-legacy-content";
-      while (main.firstChild) content.appendChild(main.firstChild);
-      layout.appendChild(content);
-      const aside = document.createElement("aside");
-      aside.className = "pon-article-aside";
-      aside.appendChild(makeSlot("sidebar", "Reach readers while they read", "Reserve this article sidebar placement for your brand."));
-      layout.appendChild(aside);
-      main.appendChild(layout);
-    }
-  }
   const body = document.querySelector(".article-body,.article-content,article.article,.article");
   if (body && !body.querySelector(".pon-ad-inarticle")) {
     const headings = body.querySelectorAll("h2");
