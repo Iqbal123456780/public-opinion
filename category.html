@@ -456,6 +456,55 @@ body.technology-category #categoryPagination .pagination-secondary:focus-visible
 
 /* Visible source credits for externally sourced category thumbnails */
 .thumbnail-credit{display:block;margin:5px 0 10px;font-size:11px;line-height:1.35;color:#666}.thumbnail-credit a{color:#666;text-decoration:underline}.thumbnail-credit a:hover{color:#d71920}
+
+/* Consistent category-card layout on desktop and mobile */
+.news-grid {
+    align-items: stretch;
+}
+.news-card {
+    min-width: 0;
+    overflow: hidden;
+    height: 100%;
+}
+.category-featured-image {
+    display: block;
+    width: calc(100% + 46px);
+    aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: none;
+    margin: -23px -23px 14px;
+    background: #eeeeee;
+}
+.category-featured-image img:first-child {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+}
+.news-card-content {
+    flex: 1;
+    min-width: 0;
+}
+.news-card-content h3 {
+    overflow-wrap: anywhere;
+}
+.news-card-content p {
+    flex: 1;
+}
+.news-card .read-more {
+    margin-top: auto;
+}
+.thumbnail-credit {
+    margin: -7px 0 12px;
+}
+@media (max-width: 650px) {
+    .category-featured-image {
+        width: calc(100% + 40px);
+        margin: -20px -20px 13px;
+    }
+}
+
 </style>
 </head>
 
